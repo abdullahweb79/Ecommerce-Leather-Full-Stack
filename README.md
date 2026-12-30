@@ -95,31 +95,8 @@ This creates the default admin account and sample products:
 npm run seed
 ```
 
-Default admin credentials:
-- **Username:** `admin`
-- **Password:** `admin123`
+**Security note:** Do not deploy with predictable seed credentials. Configure a unique administrator account and strong secrets before making the application publicly accessible.
 
-> ⚠️ Change the password immediately after first login by editing the Admin document in MongoDB.
-
-### Step 5 — Start the Server
-
-```bash
-# Production
-npm start
-
-# Development (auto-restart on file changes)
-npm run dev
-```
-
-### Step 6 — Open in Browser
-
-| URL | Page |
-|-----|------|
-| http://localhost:3000 | Home page |
-| http://localhost:3000/products | Products page |
-| http://localhost:3000/contact | Contact form |
-| http://localhost:3000/admin/login | Admin login |
-| http://localhost:3000/admin/dashboard | Admin dashboard |
 
 ---
 
@@ -225,3 +202,10 @@ transporter.sendMail({
 ---
 
 Made with ❤️ in Pakistan 🇵🇰 By SG LEGEND 79(Abdullah)
+
+
+## Live demo
+
+> **Live demo:** [Add the deployed URL here after deployment has completed and the site has been tested.]
+
+This placeholder is intentional. Do not publish an unverified URL. For server-backed applications, deploy the backend and database before adding a public demo link.
