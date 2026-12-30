@@ -6,11 +6,16 @@ const flash = require('connect-flash');
 const path = require('path');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+const MONGODB_URI = process.env.MONGODB_URI;
+const SESSION_SECRET = process.env.SESSION_SECRET;
+if (!MONGODB_URI) throw new Error('MONGODB_URI must be configured before startup.');
+if (!SESSION_SECRET) throw new Error('SESSION_SECRET must be configured before startup.');
 
 // ─── DB Connection ───────────────────────────────────────────────────────────
-mongoose.connect(process.env.MONGODB_URI)
+const databaseReady = mongoose.connect(MONGODB_URI)
   .then(() => console.log('✅ MongoDB Connected'))
-  .catch(err => console.error('❌ MongoDB Error:', err));
+  .catch(err => { console.error('❌ MongoDB Error:', err); throw err; });
 
 // ─── View Engine ─────────────────────────────────────────────────────────────
 app.set('view engine', 'ejs');
@@ -22,10 +27,10 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: process.env.SESSION_SECRET,
+  secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 1000 * 60 * 60 * 24 }
+  cookie: { maxAge: 1000 * 60 * 60 * 24, httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' }
 }));
 
 app.use(flash());
@@ -48,7 +53,6 @@ app.use((req, res) => {
 });
 
 // ─── Start ───────────────────────────────────────────────────────────────────
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 LeatherCo running at http://localhost:${PORT}`);
-});
+databaseReady.then(() => {
+  app.listen(PORT, () => console.log(`🚀 LeatherCo running at http://localhost:${PORT}`));
+}).catch(() => console.error('Server startup aborted because MongoDB is unavailable.'));
