@@ -104,7 +104,7 @@ npm run seed
 
 ### Login
 - Go to `/admin/login`
-- Enter credentials (default: admin / admin123)
+- Sign in using the administrator account configured for your local environment. Do not use predictable default credentials in a public deployment.
 
 ### Dashboard
 - Overview stats: total products, inquiries, new inquiries
@@ -201,11 +201,11 @@ transporter.sendMail({
 
 ---
 
-Made with ❤️ in Pakistan 🇵🇰 By SG LEGEND 79(Abdullah)
+Maintained by [Muhammad Abdullah](https://github.com/abdullahweb79).
 
 
 ## Live demo
 
-> **Live demo:** [Add the deployed URL here after deployment has completed and the site has been tested.]
+**Live demo:** [Add the verified deployment URL here after hosting the Node.js server and MongoDB database.]
 
-This placeholder is intentional. Do not publish an unverified URL. For server-backed applications, deploy the backend and database before adding a public demo link.
+GitHub Pages cannot run this server-backed application.
